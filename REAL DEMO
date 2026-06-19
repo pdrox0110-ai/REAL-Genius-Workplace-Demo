@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bella's Brick Oven Pizza | Genius Workplace Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --red: #c0392b;
+      --dark: #1b1b1b;
+      --light: #fff7ef;
+      --accent: #f1c40f;
+      --text: #333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--dark);
+      color: #fff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 4rem 5%;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      margin-bottom: 1.5rem;
+      max-width: 480px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--red);
+      border: 2px solid var(--red);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 280px;
+      border-radius: 16px;
+      background: url("https://images.pexels.com/photos/4109084/pexels-photo-4109084.jpeg") center/cover no-repeat;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 4rem 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      margin-bottom: 2rem;
+      color: var(--dark);
+    }
+
+    /* FEATURES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .feature-card h3 {
+      color: var(--red);
+      margin-bottom: 0.5rem;
+    }
+
+    /* MENU */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-item {
+      background: #fff;
+      padding: 1.25rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--red);
+    }
+
+    .menu-item h3 {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* INSTAGRAM */
+    .highlight {
+      background: var(--dark);
+      color: #fff;
+      padding: 3rem;
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+    }
+
+    .highlight-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+    }
+
+    .contact-form {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .contact-form label {
+      margin-top: 0.75rem;
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 0.25rem;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    footer span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .hero,
+      .highlight,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Bella's Brick Oven Pizza</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#instagram">Instagram</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <h1>Fresh, Hot, and Made With Love — Every Slice, Every Time.</h1>
+      <p>Authentic brick‑oven pizza baked daily with premium ingredients and family‑crafted recipes.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-primary">View Menu</a>
+        <a href="#contact" class="btn btn-secondary">Order or Book</a>
+      </div>
+    </div>
+    <div class="hero-image"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">Why Our Pizza Hits Different</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h3>Brick‑Oven Flavor</h3>
+        <p>Smoky, crispy, and baked to perfection in our traditional brick oven.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Fresh Ingredients</h3>
+        <p>Locally sourced produce and premium cheeses for unforgettable flavor.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Family‑Owned</h3>
+        <p>Warm hospitality and recipes passed down through generations.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Fast Delivery</h3>
+        <p>Hot pizza delivered to your door in under 30 minutes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <h2 class="section-title">Customer Favorites</h2>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <h3>Margherita <span class="price">$13</span></h3>
+        <p>Fresh mozzarella, basil, and signature tomato sauce.</p>
+      </div>
+      <div class="menu-item">
+        <h3>Pepperoni Supreme <span class="price">$15</span></h3>
+        <p>Double pepperoni and melted mozzarella.</p>
+      </div>
+      <div class="menu-item">
+        <h3>Veggie Garden <span class="price">$14</span></h3>
+        <p>Bell peppers, onions, olives, mushrooms, tomatoes.</p>
+      </div>
+      <div class="menu-item">
+        <h3>BBQ Chicken <span class="price">$16</span></h3>
+        <p>Grilled chicken, BBQ sauce, red onions, mozzarella.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section id="instagram">
+    <div class="highlight">
+      <div>
+        <h2>Instagram That Makes People Hungry.</h2>
+        <p>Daily specials, pizza shots, and behind‑the‑scenes moments that turn followers into customers.</p>
+        <p>Genius Workplace handles setup, posting, and growth.</p>
+        <a href="#contact" class="btn btn-primary">Start Instagram Growth</a>
+      </div>
+      <div class="highlight-box">
+        <strong>Instagram Growth Starter:</strong><br><br>
+        • Profile setup (bio, highlights, branding)<br>
+        • 8–12 posts in the first month<br>
+        • Hashtag + caption strategy<br>
+        • Goal: 200+ new local followers
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Order, Book, or Work With Us</h2>
+    <div class="contact-grid">
+      <div>
+        <p><strong>Address:</strong> 123 Brick Oven Lane, Your City</p>
+        <p><strong>Phone:</strong> (555) 123‑4567</p>
+        <p><strong>Hours:</strong> Mon–Sun, 11 AM – 10 PM</p>
+        <br>
+        <p>For orders or bookings, call or message us. For website or Instagram growth, Genius Workplace will reply within 24 hours.</p>
+      </div>
+
+      <form class="contact-form">
+        <h3>Send a Message</h3>
+
+        <label>Name</label>
+        <input type="text" placeholder="Your name">
+
+        <label>Phone</label>
+        <input type="text" placeholder="(555) 123‑4567">
+
+        <label>Message</label>
+        <textarea placeholder="Order, booking, or business inquiry..."></textarea>
+
+        <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Submit</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    &copy; <span>Bella's Brick Oven Pizza</span> · Demo site by Genius Workplace
+  </footer>
+
+</body>
+</html>
